@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>House of Audacious — Luxury meets Legacy</title>
+  <!-- Sackers Gothic closest match: Tenor Sans + Dancing Script for script -->
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Dancing+Script:wght@400;500;600&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── BRAND EXACT COLORS from identity doc ── */
+    :root {
+      --gold-1:    #deb457;   /* primary warm gold */
+      --gold-2:    #d6ab47;   /* deep gold */
+      --gold-3:    #cf9e25;   /* rich amber gold */
+      --gold-4:    #ae8225;   /* dark gold */
+      --gold-5:    #b48a2d;   /* warm brown-gold */
+      --gold-pale: #fffdbd;   /* pale champagne */
+
+      /* gradient — sepia background from brand */
+      --gold-grad: linear-gradient(135deg, #cf9e25 0%, #deb457 35%, #fffdbd 60%, #d6ab47 80%, #ae8225 100%);
+      --gold-grad-h: linear-gradient(90deg, #ae8225 0%, #deb457 40%, #fffdbd 65%, #cf9e25 100%);
+
+      --white:     #ffffff;
+      --ivory:     #fefcf7;
+      --ivory-2:   #faf6ed;
+      --ivory-3:   #f3ede0;
+      --stone:     #e8e0d0;
+      --taupe:     #9a9080;
+      --ink:       #181614;
+      --ink-2:     #2e2b26;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    .cursor {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--gold-1); position: fixed;
+      pointer-events: none; z-index: 9999;
+      transition: transform 0.18s ease, opacity 0.3s;
+      transform: translate(-50%,-50%);
+      mix-blend-mode: multiply;
+    }
+    .cursor.grow { transform: translate(-50%,-50%) scale(3); opacity: 0.5; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--ivory); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-1); }
+
+    /* ─────────────── NAV ─────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 600;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.8rem 5vw;
+      transition: all 0.45s ease;
+    }
+    nav.scrolled {
+      background: rgba(254,252,247,0.96);
+      backdrop-filter: blur(20px);
+      padding: 1.1rem 5vw;
+      border-bottom: 1px solid rgba(222,180,87,0.2);
+    }
+
+    /* Logo — replicating the brand logo structure */
+    .nav-logo { text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+    .nav-logo-top {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.52rem; letter-spacing: 0.45em; text-transform: uppercase;
+      color: var(--gold-2); margin-bottom: 0.05rem;
+    }
+    .nav-logo-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem; font-weight: 500; color: var(--gold-1);
+      line-height: 1; margin-bottom: 0.05rem;
+    }
+    .nav-logo-sub {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.38rem; letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--taupe);
+    }
+
+    .nav-links { display: flex; gap: 2.8rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.58rem; font-weight: 400; letter-spacing: 0.3em;
+      text-transform: uppercase; text-decoration: none; color: var(--taupe);
+      transition: color 0.3s; font-family: 'Tenor Sans', sans-serif;
+    }
+    .nav-links a:hover { color: var(--gold-1); }
+
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-ig {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--taupe); text-decoration: none; transition: color 0.3s;
+    }
+    .nav-ig:hover { color: var(--gold-1); }
+    .nav-cta {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.52rem; letter-spacing: 0.28em; text-transform: uppercase;
+      padding: 0.65rem 1.6rem; border: 1px solid var(--gold-1);
+      color: var(--gold-1); text-decoration: none; transition: all 0.35s;
+      background: transparent;
+    }
+    .nav-cta:hover { background: var(--gold-1); color: var(--white); }
+
+    /* ─────────────── HERO ─────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--ivory);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 11rem 5vw 6rem 8vw;
+      position: relative; z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2.8rem;
+      opacity: 0; animation: rise 0.9s 0.3s forwards;
+    }
+    .hero-eyebrow-line { width: 28px; height: 1px; background: var(--gold-1); }
+    .hero-eyebrow-text {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.52rem; letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold-2);
+    }
+
+    .hero-tagline {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+      font-weight: 500; line-height: 1.12; color: var(--gold-1);
+      margin-bottom: 0.5rem;
+      opacity: 0; animation: rise 1s 0.55s forwards;
+    }
+
+    .hero-h1 {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: clamp(1rem, 1.5vw, 1.35rem);
+      letter-spacing: 0.55em; text-transform: uppercase;
+      color: var(--ink-2); margin-bottom: 2.8rem;
+      opacity: 0; animation: rise 1s 0.7s forwards;
+    }
+
+    .hero-desc {
+      font-size: 0.73rem; font-weight: 300; line-height: 2.2;
+      color: var(--taupe); max-width: 360px; margin-bottom: 3.5rem;
+      letter-spacing: 0.03em;
+      opacity: 0; animation: rise 1s 0.9s forwards;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 2rem;
+      opacity: 0; animation: rise 1s 1.1s forwards;
+    }
+    .btn-primary {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase;
+      padding: 1rem 2.6rem; background: var(--gold-2); color: var(--white);
+      text-decoration: none; transition: background 0.35s; border: none; cursor: pointer;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--ink); }
+    .btn-link {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+      display: flex; align-items: center; gap: 0.7rem; transition: gap 0.3s, color 0.3s;
+    }
+    .btn-link:hover { gap: 1.2rem; color: var(--gold-1); }
+
+    .hero-nums {
+      position: absolute; bottom: 3.5rem; left: 8vw;
+      display: flex; gap: 3.5rem;
+      opacity: 0; animation: rise 1s 1.3s forwards;
+    }
+    .hero-num-n {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.1rem; font-weight: 500; color: var(--gold-1); display: block;
+    }
+    .hero-num-l {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.48rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--taupe);
+    }
+
+    /* hero right — gold gradient panel */
+    .hero-right {
+      background: var(--ivory-2);
+      position: relative; overflow: hidden;
+      opacity: 0; animation: fadeIn 1.3s 0.2s forwards;
+    }
+    .hero-right-gold-bar {
+      position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--gold-grad-h); opacity: 0.6;
+    }
+    .hero-right-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 60%; height: 60%;
+      background: radial-gradient(ellipse, rgba(222,180,87,0.18) 0%, transparent 70%);
+    }
+    .hero-scene { position: relative; z-index: 2; }
+
+    /* ─────────────── MARQUEE ─────────────── */
+    .marquee-bar {
+      background: var(--ink); padding: 0.85rem 0; overflow: hidden;
+    }
+    .marquee-track {
+      display: inline-flex; white-space: nowrap;
+      animation: scrollX 24s linear infinite;
+    }
+    .m-item {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.52rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: rgba(222,180,87,0.7); padding: 0 2.8rem;
+    }
+    .m-dot { color: var(--gold-1); opacity: 1; }
+
+    /* ─────────────── SECTION COMMONS ─────────────── */
+    .s-eyebrow {
+      display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.4rem;
+    }
+    .s-eyebrow::before { content:''; width:22px; height:1px; background:var(--gold-1); }
+    .s-eyebrow-text {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.5rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold-2);
+    }
+    .s-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 500; color: var(--gold-1);
+      line-height: 1.1; margin-bottom: 0.3rem;
+    }
+    .s-title-caps {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: clamp(0.75rem, 1.2vw, 1rem); letter-spacing: 0.45em;
+      text-transform: uppercase; color: var(--ink-2);
+    }
+    .s-rule { width: 44px; height: 1px; background: var(--gold-1); margin: 1.8rem 0; }
+    .s-body {
+      font-size: 0.72rem; font-weight: 300; line-height: 2.2;
+      color: var(--taupe); letter-spacing: 0.03em;
+    }
+
+    /* ─────────────── COLLECTION ─────────────── */
+    #collection { padding: 8rem 8vw; background: var(--ivory); }
+    .col-header {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: end; margin-bottom: 5rem;
+    }
+    .col-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+      background: var(--stone);
+    }
+    .c-card {
+      background: var(--white); overflow: hidden; cursor: pointer;
+      position: relative; transition: background 0.3s;
+    }
+    .c-card:hover { background: var(--ivory-2); }
+    .c-card:hover .c-reveal { transform: scaleX(1); }
+    .c-reveal {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold-grad-h);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.45s ease;
+    }
+    .c-visual {
+      aspect-ratio: 3/4; display: flex; align-items: center;
+      justify-content: center; position: relative; overflow: hidden;
+    }
+    .bg-1 { background: linear-gradient(150deg,#fdf8ec,#f5ead6); }
+    .bg-2 { background: linear-gradient(150deg,#f9f4e8,#ede4cc); }
+    .bg-3 { background: linear-gradient(150deg,#faf6ed,#f0e8d2); }
+    .bg-4 { background: linear-gradient(150deg,#f5f0e6,#e8dfc8); }
+    .c-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.45rem; letter-spacing: 0.25em; text-transform: uppercase;
+      padding: 0.28rem 0.75rem; background: var(--gold-2); color: var(--white);
+    }
+    .c-info { padding: 1.4rem 1.4rem 1.8rem; }
+    .c-cat {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.48rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--gold-2); margin-bottom: 0.4rem;
+    }
+    .c-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem; font-weight: 500; color: var(--ink); margin-bottom: 0.35rem;
+    }
+    .c-note {
+      font-size: 0.6rem; font-weight: 300; line-height: 1.9;
+      color: var(--taupe); margin-bottom: 0.9rem;
+    }
+    .c-price {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.65rem; color: var(--gold-3); letter-spacing: 0.06em;
+    }
+
+    /* ─────────────── ABOUT ─────────────── */
+    #about {
+      display: grid; grid-template-columns: 5fr 6fr;
+      min-height: 92vh; background: var(--ivory-2);
+    }
+    .about-visual {
+      position: relative; overflow: hidden;
+      background: var(--ivory-3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* gold sepia ring inspired by brand */
+    .about-ring {
+      position: absolute; width: 70%; padding-top: 70%; border-radius: 50%;
+      border: 1px solid rgba(214,171,71,0.25);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .about-ring-2 {
+      position: absolute; width: 52%; padding-top: 52%; border-radius: 50%;
+      border: 1px solid rgba(214,171,71,0.18);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .about-gold-strip {
+      position: absolute; top: 0; right: 0; width: 4px; height: 100%;
+      background: var(--gold-grad); opacity: 0.5;
+    }
+    .about-badge {
+      position: absolute; bottom: 2.5rem; right: 2.5rem;
+      background: var(--gold-2); padding: 1.6rem 1.8rem; text-align: center;
+    }
+    .about-badge-year {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem; font-weight: 500; color: var(--white); display: block; line-height: 1;
+    }
+    .about-badge-txt {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.45rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(255,255,255,0.8); display: block; margin-top: 0.35rem;
+    }
+    .about-scene { position: relative; z-index: 2; }
+    .about-content {
+      padding: 7rem 5vw 7rem 5vw;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-body p {
+      font-size: 0.72rem; font-weight: 300; line-height: 2.3;
+      color: var(--taupe); margin-bottom: 1.4rem;
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      border-top: 1px solid var(--stone); margin-top: 0.5rem;
+    }
+    .ag-item {
+      padding: 1.8rem 1.5rem 1.8rem 0;
+      border-bottom: 1px solid var(--stone);
+    }
+    .ag-item:nth-child(even) { padding-left: 2rem; padding-right: 0; border-left: 1px solid var(--stone); }
+    .ag-icon { font-size: 1.2rem; margin-bottom: 0.6rem; }
+    .ag-h {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-2); margin-bottom: 0.3rem;
+    }
+    .ag-p { font-size: 0.62rem; font-weight: 300; line-height: 1.9; color: var(--taupe); }
+
+    /* ─────────────── CONTACT ─────────────── */
+    #contact {
+      padding: 8rem 8vw;
+      background: var(--ivory);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8rem;
+    }
+    .contact-details { margin-top: 3rem; }
+    .cd-item {
+      display: grid; grid-template-columns: 1.4rem 1fr; gap: 1.2rem;
+      align-items: start; padding: 1.4rem 0;
+      border-bottom: 1px solid var(--stone);
+    }
+    .cd-icon { color: var(--gold-2); font-size: 0.9rem; margin-top: 0.1rem; }
+    .cd-h {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.52rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--taupe); margin-bottom: 0.4rem;
+    }
+    .cd-v {
+      font-size: 0.72rem; font-weight: 300; line-height: 1.9; color: var(--ink);
+    }
+    .cd-v a { color: var(--ink); text-decoration: none; transition: color 0.3s; }
+    .cd-v a:hover { color: var(--gold-1); }
+    .map-box {
+      width: 100%; height: 170px; background: var(--ivory-3);
+      border: 1px solid var(--stone); margin-top: 1.8rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .map-box-text {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.2em; color: var(--taupe); text-align: center;
+    }
+    .social-row { display: flex; gap: 0.7rem; margin-top: 1.8rem; }
+    .soc-btn {
+      width: 36px; height: 36px; border: 1px solid var(--stone);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.05em; color: var(--taupe);
+      text-decoration: none; transition: all 0.3s;
+    }
+    .soc-btn:hover { border-color: var(--gold-1); color: var(--gold-1); }
+
+    /* form */
+    .form-note {
+      font-size: 0.65rem; font-weight: 300; line-height: 2;
+      color: var(--taupe); margin-bottom: 2.5rem;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .fg { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.1rem; }
+    .fl {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--taupe);
+    }
+    .fi, .fs, .ft {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem; font-weight: 300; letter-spacing: 0.04em;
+      padding: 0.85rem 1rem; background: var(--ivory-2);
+      border: 1px solid var(--stone); color: var(--ink);
+      outline: none; transition: border-color 0.3s; appearance: none;
+    }
+    .fi:focus, .fs:focus, .ft:focus { border-color: var(--gold-1); }
+    .ft { resize: vertical; min-height: 95px; }
+    .form-btn {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase;
+      padding: 1rem 2.8rem; background: var(--ink); color: var(--ivory);
+      border: none; cursor: pointer; transition: background 0.35s; margin-top: 0.4rem;
+    }
+    .form-btn:hover { background: var(--gold-2); }
+
+    /* ─────────────── FOOTER ─────────────── */
+    footer {
+      background: var(--ink-2); padding: 5rem 8vw 2rem;
+    }
+    .ft-grid {
+      display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr;
+      gap: 4rem; padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(222,180,87,0.12);
+    }
+    .ft-brand-logo { margin-bottom: 1.4rem; }
+    .ft-logo-top {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.45rem; letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold-1); display: block; margin-bottom: 0.1rem;
+    }
+    .ft-logo-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.7rem; font-weight: 500; color: var(--gold-1);
+      display: block; line-height: 1.1;
+    }
+    .ft-logo-sub {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.36rem; letter-spacing: 0.55em; text-transform: uppercase;
+      color: rgba(222,180,87,0.55); display: block; margin-top: 0.2rem;
+    }
+    .ft-tagline {
+      font-size: 0.65rem; font-weight: 300; line-height: 2;
+      color: rgba(255,255,255,0.3); max-width: 260px; margin-bottom: 1.8rem;
+    }
+    .ft-soc { display: flex; gap: 0.7rem; }
+    .ft-soc a {
+      width: 34px; height: 34px; border: 1px solid rgba(222,180,87,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.5rem; color: rgba(222,180,87,0.5); text-decoration: none;
+      transition: all 0.3s;
+    }
+    .ft-soc a:hover { border-color: var(--gold-1); color: var(--gold-1); }
+    .ft-col-h {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.5rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--gold-1); margin-bottom: 1.4rem;
+    }
+    .ft-list { list-style: none; }
+    .ft-list li { margin-bottom: 0.7rem; }
+    .ft-list a {
+      font-size: 0.65rem; font-weight: 300; letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.3s;
+    }
+    .ft-list a:hover { color: var(--gold-1); }
+    .ft-bottom {
+      padding-top: 1.8rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ft-copy {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.5rem; letter-spacing: 0.15em; color: rgba(255,255,255,0.2);
+    }
+    .ft-made {
+      font-family: 'Dancing Script', cursive;
+      font-size: 0.9rem; color: var(--gold-1); opacity: 0.5;
+    }
+
+    /* ─────────────── ANIMATIONS ─────────────── */
+    @keyframes rise {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity:0; }
+      to   { opacity:1; }
+    }
+    @keyframes scrollX {
+      from { transform:translateX(0); }
+      to   { transform:translateX(-50%); }
+    }
+    @keyframes flicker {
+      0%,100% { transform:scaleX(1) scaleY(1); opacity:1; }
+      25%      { transform:scaleX(1.07) scaleY(0.93); opacity:0.87; }
+      50%      { transform:scaleX(0.93) scaleY(1.08); opacity:1; }
+      75%      { transform:scaleX(1.05) scaleY(0.96); opacity:0.9; }
+    }
+    @keyframes glowPulse {
+      0%,100% { opacity:0.22; }
+      50%      { opacity:0.42; }
+    }
+    .fl-anim { animation:flicker 2.7s ease-in-out infinite; transform-origin:50% 100%; }
+    .gl-anim { animation:glowPulse 2.7s ease-in-out infinite; }
+
+    /* ─────────────── RESPONSIVE ─────────────── */
+    @media (max-width: 960px) {
+      nav { padding: 1.2rem 5vw; }
+      .nav-links, .nav-ig { display: none; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 9rem 6vw 5rem; }
+      .hero-nums { left: 6vw; }
+      .col-header { grid-template-columns: 1fr; }
+      .col-grid { grid-template-columns: 1fr 1fr; }
+      #about { grid-template-columns: 1fr; }
+      .about-visual { min-height: 55vw; }
+      .about-content { padding: 4rem 6vw; }
+      #contact { grid-template-columns: 1fr; gap: 4rem; padding: 5rem 6vw; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .ft-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      #collection { padding: 5rem 6vw; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-top">House of</span>
+    <span class="nav-logo-script">Audacious</span>
+    <span class="nav-logo-sub">Luxury meets Legacy</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://www.instagram.com/houseofaudacious.in/" target="_blank" class="nav-ig">@houseofaudacious.in</a>
+    <a href="#contact" class="nav-cta">Enquire Now</a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-left">
+
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Creative Arts Lifestyle Space</span>
+    </div>
+
+    <div class="hero-tagline">Luxury meets Legacy</div>
+    <div class="hero-h1">House of Audacious</div>
+
+    <p class="hero-desc">
+      Customised luxury candles, curated gifting, and a creative arts lifestyle space — where every detail is intentional and every experience, unforgettable.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#collection" class="btn-primary">Shop Collection</a>
+      <a href="#about" class="btn-link">Our Story →</a>
+    </div>
+
+    <div class="hero-nums">
+      <div>
+        <span class="hero-num-n">48+</span>
+        <span class="hero-num-l">Fragrances</span>
+      </div>
+      <div>
+        <span class="hero-num-n">100%</span>
+        <span class="hero-num-l">Natural Soy</span>
+      </div>
+      <div>
+        <span class="hero-num-n">4</span>
+        <span class="hero-num-l">Collections</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-gold-bar"></div>
+    <div class="hero-right-inner">
+      <div class="hero-glow"></div>
+      <div class="hero-scene">
+        <!-- Three candles with official brand label style -->
+        <svg width="380" height="500" viewBox="0 0 380 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#ae8225"/>
+              <stop offset="35%"  stop-color="#deb457"/>
+              <stop offset="65%"  stop-color="#fffdbd"/>
+              <stop offset="100%" stop-color="#d6ab47"/>
+            </linearGradient>
+            <linearGradient id="g-c1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#eeddc0"/>
+              <stop offset="40%"  stop-color="#fdfaee"/>
+              <stop offset="70%"  stop-color="#eedd c4"/>
+              <stop offset="100%" stop-color="#e0cfa8"/>
+            </linearGradient>
+            <linearGradient id="g-c2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#e8d8b0"/>
+              <stop offset="45%"  stop-color="#fdf8ec"/>
+              <stop offset="100%" stop-color="#d8c898"/>
+            </linearGradient>
+            <linearGradient id="g-c3" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#f5ecd8"/>
+              <stop offset="45%"  stop-color="#fffcf4"/>
+              <stop offset="100%" stop-color="#e8d8b8"/>
+            </linearGradient>
+            <linearGradient id="g-base" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"   stop-color="#d6ab47"/>
+              <stop offset="100%" stop-color="#ae8225"/>
+            </linearGradient>
+            <radialGradient id="g-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"   stop-color="#deb457" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#deb457" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- glows -->
+          <ellipse class="gl-anim" cx="112" cy="100" rx="48" ry="48" fill="url(#g-glow)"/>
+          <ellipse class="gl-anim" cx="200" cy="72"  rx="58" ry="58" fill="url(#g-glow)" style="animation-delay:.8s"/>
+          <ellipse class="gl-anim" cx="282" cy="108" rx="42" ry="42" fill="url(#g-glow)" style="animation-delay:1.5s" opacity=".8"/>
+
+          <!-- ── LEFT candle (tall) ── -->
+          <g>
+            <g class="fl-anim" style="transform-origin:112px 115px">
+              <ellipse cx="112" cy="97"  rx="5.5" ry="10" fill="#fce870" opacity=".92"/>
+              <ellipse cx="112" cy="102" rx="3.5" ry="7"  fill="#f0a020" opacity=".87"/>
+              <ellipse cx="112" cy="106" rx="2"   ry="4"  fill="#fff8d0" opacity=".5"/>
+            </g>
+            <line x1="112" y1="115" x2="112" y2="127" stroke="#5a4e38" stroke-width="1.3"/>
+            <rect x="91"  y="127" width="42"  height="198" rx="4" fill="url(#g-c1)"/>
+            <rect x="97"  y="134" width="7"   height="182" rx="3" fill="rgba(255,255,255,.22)"/>
+            <!-- label -->
+            <rect x="97"  y="185" width="30"  height="65"  rx="2" fill="rgba(255,255,255,.52)"/>
+            <text x="112" y="208" text-anchor="middle" font-family="Dancing Script,cursive" font-size="7.5" fill="#7a6030">House of</text>
+            <text x="112" y="221" text-anchor="middle" font-family="Tenor Sans,sans-serif"  font-size="5.5" fill="#b48a2d" letter-spacing="1.2">AUDACIOUS</text>
+            <line x1="99" y1="228" x2="125" y2="228" stroke="#b48a2d" stroke-width=".6" opacity=".5"/>
+            <text x="112" y="238" text-anchor="middle" font-family="Tenor Sans,sans-serif"  font-size="4.5" fill="#bbb" letter-spacing="1.5">SCENTED</text>
+            <!-- base -->
+            <ellipse cx="112" cy="327" rx="25" ry="4" fill="url(#g-base)" opacity=".55"/>
+            <rect    x="91"  y="322" width="42" height="9" rx="2" fill="url(#g-base)" opacity=".7"/>
+          </g>
+
+          <!-- ── CENTRE candle (wide, main) ── -->
+          <g>
+            <g class="fl-anim" style="transform-origin:200px 85px; animation-delay:.55s">
+              <ellipse cx="200" cy="64"  rx="7.5" ry="13" fill="#fce870" opacity=".95"/>
+              <ellipse cx="200" cy="70"  rx="5"   ry="9"  fill="#f0a020" opacity=".9"/>
+              <ellipse cx="200" cy="75"  rx="2.5" ry="5"  fill="#fffce0" opacity=".55"/>
+            </g>
+            <line x1="200" y1="85" x2="200" y2="100" stroke="#5a4e38" stroke-width="1.6"/>
+            <rect x="166" y="100" width="68"  height="185" rx="5" fill="url(#g-c2)"/>
+            <rect x="175" y="108" width="11"  height="168" rx="4" fill="rgba(255,255,255,.2)"/>
+            <!-- brand label replica -->
+            <rect x="174" y="155" width="52"  height="76"  rx="2" fill="rgba(255,255,255,.55)"/>
+            <text x="200" y="178" text-anchor="middle" font-family="Dancing Script,cursive" font-size="10"  fill="#7a6030">House of</text>
+            <text x="200" y="193" text-anchor="middle" font-family="Tenor Sans,sans-serif"  font-size="7.5" fill="#b48a2d" letter-spacing="1.5">AUDACIOUS</text>
+            <line x1="180" y1="201" x2="220" y2="201" stroke="#b48a2d" stroke-width=".7" opacity=".5"/>
+            <text x="200" y="212" text-anchor="middle" font-family="Tenor Sans,sans-serif"  font-size="5"   fill="#bbb" letter-spacing="1.8">LUXURY · LEGACY</text>
+            <!-- base -->
+            <ellipse cx="200" cy="288" rx="38" ry="6"  fill="url(#g-base)" opacity=".6"/>
+            <rect    x="166" y="282" width="68" height="10" rx="3" fill="url(#g-base)" opacity=".75"/>
+          </g>
+
+          <!-- ── RIGHT candle (medium) ── -->
+          <g>
+            <g class="fl-anim" style="transform-origin:282px 120px; animation-delay:1.1s">
+              <ellipse cx="282" cy="103" rx="5"   ry="9"  fill="#fce870" opacity=".88"/>
+              <ellipse cx="282" cy="108" rx="3"   ry="6"  fill="#f0a020" opacity=".83"/>
+            </g>
+            <line x1="282" y1="120" x2="282" y2="132" stroke="#5a4e38" stroke-width="1.2"/>
+            <rect x="261" y="132" width="42"  height="158" rx="4" fill="url(#g-c3)"/>
+            <rect x="267" y="139" width="7"   height="143" rx="3" fill="rgba(255,255,255,.2)"/>
+            <rect x="267" y="175" width="30"  height="55"  rx="2" fill="rgba(255,255,255,.5)"/>
+            <text x="282" y="197" text-anchor="middle" font-family="Dancing Script,cursive" font-size="8"   fill="#7a6030">Oud &amp;</text>
+            <text x="282" y="210" text-anchor="middle" font-family="Dancing Script,cursive" font-size="8"   fill="#7a6030">Amber</text>
+            <text x="282" y="222" text-anchor="middle" font-family="Tenor Sans,sans-serif"  font-size="4.5" fill="#bbb" letter-spacing="1.5">PILLAR</text>
+            <!-- base -->
+            <ellipse cx="282" cy="293" rx="26" ry="4.5" fill="url(#g-base)" opacity=".55"/>
+            <rect    x="261" y="288" width="42" height="9"  rx="2" fill="url(#g-base)" opacity=".7"/>
+          </g>
+
+          <!-- gift box hint (bottom left) -->
+          <g opacity=".7">
+            <rect x="36"  y="328" width="52" height="40"  rx="2" fill="#f5ead0" stroke="#d6ab47" stroke-width=".8"/>
+            <rect x="36"  y="341" width="52" height="2"   fill="#d6ab47" opacity=".6"/>
+            <line x1="62" y1="328" x2="62"  y2="368"  stroke="#d6ab47" stroke-width=".8" opacity=".6"/>
+            <path d="M 53 328 Q 47 318 54 316 Q 62 314 62 328" fill="none" stroke="#d6ab47" stroke-width="1.3"/>
+            <path d="M 71 328 Q 77 318 70 316 Q 62 314 62 328" fill="none" stroke="#d6ab47" stroke-width="1.3"/>
+          </g>
+
+          <!-- botanical sprigs -->
+          <g opacity=".5">
+            <path d="M 318 300 Q 334 280 330 270 Q 322 285 314 295 Z" fill="#8fa870"/>
+            <path d="M 318 300 Q 330 278 320 278 Q 316 293 318 300 Z" fill="#a8c088" opacity=".7"/>
+          </g>
+          <g opacity=".45">
+            <path d="M 32 310 Q 18 290 23 280 Q 27 295 38 302 Z" fill="#8fa870"/>
+            <path d="M 32 310 Q 20 285 33 286 Q 33 302 32 310 Z" fill="#a8c088" opacity=".7"/>
+          </g>
+
+          <!-- surface shadow -->
+          <ellipse cx="197" cy="372" rx="148" ry="11" fill="rgba(174,130,37,.12)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m-item">Luxury Candles <span class="m-dot">✦</span></span>
+    <span class="m-item">Custom Gifting <span class="m-dot">✦</span></span>
+    <span class="m-item">Scented Candles <span class="m-dot">✦</span></span>
+    <span class="m-item">Gift Sets <span class="m-dot">✦</span></span>
+    <span class="m-item">Bespoke Orders <span class="m-dot">✦</span></span>
+    <span class="m-item">Art &amp; Resin Commissions <span class="m-dot">✦</span></span>
+    <span class="m-item">House of Audacious <span class="m-dot">✦</span></span>
+    <!-- loop duplicate for seamless scroll -->
+    <span class="m-item">Luxury Candles <span class="m-dot">✦</span></span>
+    <span class="m-item">Custom Gifting <span class="m-dot">✦</span></span>
+    <span class="m-item">Scented Candles <span class="m-dot">✦</span></span>
+    <span class="m-item">Gift Sets <span class="m-dot">✦</span></span>
+    <span class="m-item">Bespoke Orders <span class="m-dot">✦</span></span>
+    <span class="m-item">Art &amp; Resin Commissions <span class="m-dot">✦</span></span>
+    <span class="m-item">House of Audacious <span class="m-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ══════════════ COLLECTION ══════════════ -->
+<section id="collection">
+  <div class="col-header">
+    <div>
+      <div class="s-eyebrow"><span class="s-eyebrow-text">Our Collections</span></div>
+      <div class="s-title">Four Ways to</div>
+      <div class="s-title-caps">Fill a Room</div>
+    </div>
+    <div>
+      <div class="s-rule"></div>
+      <p class="s-body">Each candle is an exercise in restraint — the right fragrance, the right form, the right flame. Choose your ritual. Every piece is hand-poured in small batches with natural soy wax and rare botanical oils.</p>
+    </div>
+  </div>
+
+  <div class="col-grid">
+
+    <!-- ═══ CARD 1 · SCENTED CANDLES ═══
+         HOW TO ADD YOUR PHOTO:
+         1. Save your photo in the same folder as this HTML file
+            Name it exactly: scented-candle.jpg
+         2. Delete the entire <div class="photo-placeholder"> block below
+         3. Replace it with: <img src="scented-candle.jpg" alt="Scented Candles" style="width:100%;height:100%;object-fit:cover;">
+         ══════════════════════════════════ -->
+    <div class="c-card">
+      <div class="c-visual bg-1" style="overflow:hidden; padding:0;">
+        <div class="photo-placeholder" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,#fdf8ec,#f5ead6);gap:0.8rem;">
+          <div style="font-size:2.5rem;">🕯️</div>
+          <div style="font-family:'Tenor Sans',sans-serif;font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:#b48a2d;text-align:center;padding:0 1rem;">
+            PHOTO GOES HERE<br/>
+            <span style="color:#c0b090;font-size:0.42rem;letter-spacing:0.15em;">Save as: scented-candle.jpg</span>
+          </div>
+        </div>
+        <div class="c-reveal"></div>
+      </div>
+      <div class="c-info">
+        <!-- ✏️ EDIT: Change the candle name below -->
+        <div class="c-cat">Scented Candles</div>
+        <div class="c-name">Jasmine Bloom</div>
+        <!-- ✏️ EDIT: Change the description below -->
+        <div class="c-note">Warm florals, soft musk base. 45-hr burn. 200g soy wax.</div>
+        <!-- ✏️ EDIT: Change the price below -->
+        <div class="c-price">From ₹ 749</div>
+      </div>
+      <div class="c-badge">Bestseller</div>
+    </div>
+
+    <!-- ═══ CARD 2 · GIFT SETS ═══
+         HOW TO ADD YOUR PHOTO:
+         1. Save your photo in the same folder as this HTML file
+            Name it exactly: gift-set.jpg
+         2. Delete the entire <div class="photo-placeholder"> block below
+         3. Replace it with: <img src="gift-set.jpg" alt="Gift Sets" style="width:100%;height:100%;object-fit:cover;">
+         ══════════════════════════════════ -->
+    <div class="c-card">
+      <div class="c-visual bg-3" style="overflow:hidden; padding:0;">
+        <div class="photo-placeholder" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,#faf6ed,#f0e8d2);gap:0.8rem;">
+          <div style="font-size:2.5rem;">🎁</div>
+          <div style="font-family:'Tenor Sans',sans-serif;font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:#b48a2d;text-align:center;padding:0 1rem;">
+            PHOTO GOES HERE<br/>
+            <span style="color:#c0b090;font-size:0.42rem;letter-spacing:0.15em;">Save as: gift-set.jpg</span>
+          </div>
+        </div>
+        <div class="c-reveal"></div>
+      </div>
+      <div class="c-info">
+        <!-- ✏️ EDIT: Change the gift set name below -->
+        <div class="c-cat">Gift Sets</div>
+        <div class="c-name">The Duo Gift</div>
+        <!-- ✏️ EDIT: Change the description below -->
+        <div class="c-note">Two signature candles in a hand-tied gift box. For every occasion.</div>
+        <!-- ✏️ EDIT: Change the price below -->
+        <div class="c-price">From ₹ 1,599</div>
+      </div>
+      <div class="c-badge">Gift Ready</div>
+    </div>
+
+    <!-- ═══ CARD 3 · CUSTOM & BESPOKE ═══
+         HOW TO ADD YOUR PHOTO:
+         1. Save your photo in the same folder as this HTML file
+            Name it exactly: bespoke.jpg
+         2. Delete the entire <div class="photo-placeholder"> block below
+         3. Replace it with: <img src="bespoke.jpg" alt="Custom Bespoke" style="width:100%;height:100%;object-fit:cover;">
+         ══════════════════════════════════ -->
+    <div class="c-card">
+      <div class="c-visual bg-4" style="overflow:hidden; padding:0;">
+        <div class="photo-placeholder" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,#f5f0e6,#e8dfc8);gap:0.8rem;">
+          <div style="font-size:2.5rem;">✍️</div>
+          <div style="font-family:'Tenor Sans',sans-serif;font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:#b48a2d;text-align:center;padding:0 1rem;">
+            PHOTO GOES HERE<br/>
+            <span style="color:#c0b090;font-size:0.42rem;letter-spacing:0.15em;">Save as: bespoke.jpg</span>
+          </div>
+        </div>
+        <div class="c-reveal"></div>
+      </div>
+      <div class="c-info">
+        <!-- ✏️ EDIT: Change the bespoke name below -->
+        <div class="c-cat">Custom &amp; Bespoke</div>
+        <div class="c-name">Your Signature</div>
+        <!-- ✏️ EDIT: Change the description below -->
+        <div class="c-note">Custom labels, scents &amp; packaging for weddings, events &amp; corporates.</div>
+        <div class="c-price">Enquire for pricing</div>
+      </div>
+      <div class="c-badge">Custom</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-ring"></div>
+    <div class="about-ring-2"></div>
+    <div class="about-gold-strip"></div>
+    <div class="about-scene">
+      <!-- ═══════════════════════════════════════════
+           HOW TO ADD YOUR ABOUT/BRAND PHOTO HERE:
+           1. Save a portrait/tall photo in the same folder
+              Name it: about-photo.jpg
+           2. Delete the ENTIRE <svg>...</svg> block below
+           3. Replace it with:
+              <img src="about-photo.jpg" alt="House of Audacious"
+                   style="width:100%;height:100%;object-fit:cover;
+                          position:absolute;inset:0;">
+           ═══════════════════════════════════════════ -->
+      <!-- About candle trio -->
+      <svg width="300" height="400" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="ag1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#deb457" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#deb457" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="150" cy="200" rx="120" ry="140" fill="url(#ag1)"/>
+
+        <!-- tall left -->
+        <g>
+          <ellipse class="gl-anim" cx="85" cy="95" rx="28" ry="28" fill="url(#ag1)" style="animation-delay:.2s"/>
+          <g class="fl-anim" style="transform-origin:85px 108px; animation-delay:.2s">
+            <ellipse cx="85" cy="88"  rx="4.5" ry="8"  fill="#fce870" opacity=".9"/>
+            <ellipse cx="85" cy="93"  rx="3"   ry="5.5" fill="#f0a020" opacity=".85"/>
+          </g>
+          <line x1="85" y1="108" x2="85" y2="118" stroke="#5a4e38" stroke-width="1.2"/>
+          <rect  x="68" y="118" width="34" height="172" rx="3" fill="url(#g-c1)"/>
+          <rect  x="74" y="125" width="6"  height="156" rx="2" fill="rgba(255,255,255,.22)"/>
+          <rect  x="73" y="162" width="24" height="50"  rx="1" fill="rgba(255,255,255,.5)"/>
+          <text  x="85" y="182" text-anchor="middle" font-family="Dancing Script,cursive" font-size="6.5" fill="#7a6030">House</text>
+          <text  x="85" y="194" text-anchor="middle" font-family="Dancing Script,cursive" font-size="6.5" fill="#7a6030">of Aud.</text>
+        </g>
+
+        <!-- centre main -->
+        <g>
+          <ellipse class="gl-anim" cx="155" cy="70" rx="38" ry="38" fill="url(#ag1)" style="animation-delay:.7s" opacity="1.2"/>
+          <g class="fl-anim" style="transform-origin:155px 85px; animation-delay:.7s">
+            <ellipse cx="155" cy="55"  rx="7"   ry="12"  fill="#fce870" opacity=".95"/>
+            <ellipse cx="155" cy="61"  rx="4.5" ry="8.5" fill="#f0a020" opacity=".9"/>
+          </g>
+          <line x1="155" y1="85"  x2="155" y2="98"  stroke="#5a4e38" stroke-width="1.5"/>
+          <rect  x="121" y="98"  width="68"  height="188" rx="5" fill="url(#g-c2)"/>
+          <rect  x="130" y="106" width="11"  height="172" rx="4" fill="rgba(255,255,255,.2)"/>
+          <rect  x="129" y="148" width="52"  height="74"  rx="2" fill="rgba(255,255,255,.55)"/>
+          <text  x="155" y="173" text-anchor="middle" font-family="Dancing Script,cursive" font-size="10"  fill="#7a6030">House of</text>
+          <text  x="155" y="188" text-anchor="middle" font-family="Tenor Sans,sans-serif"  font-size="7"   fill="#b48a2d" letter-spacing="1.5">AUDACIOUS</text>
+          <line  x1="135" y1="196" x2="175" y2="196" stroke="#b48a2d" stroke-width=".7" opacity=".5"/>
+          <text  x="155" y="208" text-anchor="middle" font-family="Tenor Sans,sans-serif"  font-size="5"   fill="#bbb" letter-spacing="1.8">LUXURY · LEGACY</text>
+        </g>
+
+        <!-- right -->
+        <g>
+          <ellipse class="gl-anim" cx="222" cy="105" rx="24" ry="24" fill="url(#ag1)" style="animation-delay:1.3s"/>
+          <g class="fl-anim" style="transform-origin:222px 118px; animation-delay:1.3s">
+            <ellipse cx="222" cy="100" rx="4" ry="7.5" fill="#fce870" opacity=".88"/>
+            <ellipse cx="222" cy="105" rx="2.5" ry="5" fill="#f0a020" opacity=".82"/>
+          </g>
+          <line x1="222" y1="118" x2="222" y2="128" stroke="#5a4e38" stroke-width="1.1"/>
+          <rect  x="204" y="128" width="36" height="148" rx="3" fill="url(#g-c3)"/>
+          <rect  x="210" y="135" width="6"  height="133" rx="2" fill="rgba(255,255,255,.2)"/>
+          <rect  x="208" y="168" width="28" height="42"  rx="1" fill="rgba(255,255,255,.48)"/>
+          <text  x="222" y="185" text-anchor="middle" font-family="Dancing Script,cursive" font-size="7"   fill="#7a6030">Oud &amp;</text>
+          <text  x="222" y="198" text-anchor="middle" font-family="Dancing Script,cursive" font-size="7"   fill="#7a6030">Amber</text>
+        </g>
+
+        <!-- surface -->
+        <ellipse cx="150" cy="306" rx="128" ry="10" fill="rgba(174,130,37,.12)"/>
+        <!-- botanicals -->
+        <g opacity=".55">
+          <path d="M 52 288 Q 37 268 47 260 Q 54 276 64 286 Z" fill="#8fa870"/>
+          <path d="M 52 288 Q 42 264 57 268 Q 55 282 52 288 Z" fill="#a8c088" opacity=".7"/>
+        </g>
+        <g opacity=".5">
+          <path d="M 255 282 Q 272 262 268 252 Q 260 268 252 276 Z" fill="#8fa870"/>
+        </g>
+      </svg>
+    </div>
+    <div class="about-badge">
+      <span class="about-badge-year">2021</span>
+      <span class="about-badge-txt">Est. Chennai</span>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="about-body">
+      <div class="s-eyebrow"><span class="s-eyebrow-text">Our Story</span></div>
+      <div class="s-title">Born Bold,</div>
+      <div class="s-title-caps">Built to Last</div>
+      <div class="s-rule"></div>
+      <p>House of Audacious is a creative arts lifestyle space — a place where luxury meets legacy. What began as a small studio passion for hand-poured candles has grown into a full lifestyle brand rooted in artistry, quality, and intention.</p>
+      <p>Every piece we create — from our smallest votive to a bespoke wedding collection — is guided by the same principle: that beautiful objects should carry meaning. We craft with natural soy wax, rare botanical oils, and a dedication to slow-made quality that mass production can never replicate.</p>
+    </div>
+    <div class="about-grid">
+      <div class="ag-item">
+        <div class="ag-icon">🕯️</div>
+        <div class="ag-h">Hand Poured</div>
+        <p class="ag-p">Small batches, slow craft, total quality</p>
+      </div>
+      <div class="ag-item">
+        <div class="ag-icon">🌿</div>
+        <div class="ag-h">Natural Materials</div>
+        <p class="ag-p">100% soy wax, cotton wicks, no toxins</p>
+      </div>
+      <div class="ag-item">
+        <div class="ag-icon">🎨</div>
+        <div class="ag-h">Art &amp; Resin</div>
+        <p class="ag-p">Custom commissions for art &amp; décor</p>
+      </div>
+      <div class="ag-item">
+        <div class="ag-icon">✍️</div>
+        <div class="ag-h">Bespoke Service</div>
+        <p class="ag-p">Weddings, events, corporate gifting</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact">
+  <div>
+    <div class="s-eyebrow"><span class="s-eyebrow-text">Find Us</span></div>
+    <div class="s-title">Visit the Studio</div>
+    <div class="s-rule"></div>
+    <div class="contact-details">
+
+      <!-- ✏️ EDIT 1: Change the address below -->
+      <div class="cd-item">
+        <div class="cd-icon">📍</div>
+        <div>
+          <div class="cd-h">Address</div>
+          <div class="cd-v">House of Audacious<br/>YOUR FULL ADDRESS HERE<br/>Chennai, Tamil Nadu, India</div>
+        </div>
+      </div>
+
+      <!-- ✏️ EDIT 2: Change the store hours if different -->
+      <div class="cd-item">
+        <div class="cd-icon">🕐</div>
+        <div>
+          <div class="cd-h">Studio Hours</div>
+          <div class="cd-v">Tuesday – Sunday · 10 AM – 7 PM<br/>Monday · By Appointment</div>
+        </div>
+      </div>
+
+      <!-- ✏️ EDIT 3: Replace +91XXXXXXXXXX with the real number in BOTH places -->
+      <div class="cd-item">
+        <div class="cd-icon">📞</div>
+        <div>
+          <div class="cd-h">Phone &amp; WhatsApp</div>
+          <div class="cd-v"><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></div>
+        </div>
+      </div>
+
+      <!-- ✏️ EDIT 4: Email is already correct — leave as is unless it changes -->
+      <div class="cd-item">
+        <div class="cd-icon">✉️</div>
+        <div>
+          <div class="cd-h">Email</div>
+          <div class="cd-v"><a href="mailto:hello@houseofaudacious.in">hello@houseofaudacious.in</a></div>
+        </div>
+      </div>
+
+      <!-- Instagram is already linked correctly — no change needed -->
+      <div class="cd-item">
+        <div class="cd-icon">📸</div>
+        <div>
+          <div class="cd-h">Instagram</div>
+          <div class="cd-v"><a href="https://www.instagram.com/houseofaudacious.in/" target="_blank">@houseofaudacious.in</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ✏️ EDIT 5: GOOGLE MAPS EMBED
+         Step 1: Go to maps.google.com and search your address
+         Step 2: Click Share → Embed a map → Copy HTML
+         Step 3: DELETE the <div class="map-box">...</div> block below
+         Step 4: PASTE the copied <iframe ...></iframe> code here
+                 and add style="width:100%;height:170px;border:0;" inside it -->
+    <div class="map-box">
+      <div class="map-box-text">📍 Google Maps goes here<br/><span style="font-size:.5rem;opacity:.6">Follow Edit 5 instructions in the code above</span></div>
+    </div>
+
+    <div class="social-row">
+      <a href="https://www.instagram.com/houseofaudacious.in/" target="_blank" class="soc-btn">IG</a>
+      <!-- ✏️ EDIT 6: Add your Facebook/WhatsApp links below -->
+      <a href="https://wa.me/91XXXXXXXXXX" class="soc-btn">WA</a>
+      <a href="#" class="soc-btn">FB</a>
+    </div>
+  </div>
+
+  <div>
+    <div class="s-eyebrow"><span class="s-eyebrow-text">Get in Touch</span></div>
+    <div class="s-title">Orders &amp; Enquiries</div>
+    <div class="s-rule"></div>
+    <p class="form-note">For bespoke candles, bulk gifting, wedding orders, art commissions, or simply to say hello — fill in the form and we'll be in touch within one working day.</p>
+
+    <!-- ✏️ EDIT 7: CONNECT THE FORM TO YOUR EMAIL (Formspree)
+         Step 1: Go to formspree.io → Sign Up (free)
+         Step 2: Click New Form → name it "HOA Enquiries"
+         Step 3: Copy your form link e.g. https://formspree.io/f/abcd1234
+         Step 4: Replace YOUR_FORMSPREE_ID below with that link
+         Then change the <button> tag to <button type="submit"> -->
+    <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+    <div class="form-row-2">
+      <div class="fg"><label class="fl">First Name</label><input class="fi" type="text" name="first_name" placeholder="Priya" required/></div>
+      <div class="fg"><label class="fl">Last Name</label><input class="fi" type="text" name="last_name" placeholder="Krishnan"/></div>
+    </div>
+    <div class="fg"><label class="fl">Email Address</label><input class="fi" type="email" name="email" placeholder="you@example.com" required/></div>
+    <div class="fg"><label class="fl">Phone / WhatsApp</label><input class="fi" type="tel" name="phone" placeholder="+91 98000 00000"/></div>
+    <div class="fg">
+      <label class="fl">I'm interested in</label>
+      <select class="fs" name="interest">
+        <option value="">— Select —</option>
+        <option>Scented Candles</option>
+        <option>Gift Sets</option>
+        <option>Custom / Bespoke Order</option>
+        <option>Corporate Gifting</option>
+        <option>Wedding Favours</option>
+        <option>Art &amp; Resin Commission</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Message</label><textarea class="ft" name="message" placeholder="Tell us about your order or occasion…"></textarea></div>
+    <button type="submit" class="form-btn">Send Enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand-logo">
+        <span class="ft-logo-top">House of</span>
+        <span class="ft-logo-script">Audacious</span>
+        <span class="ft-logo-sub">Luxury meets Legacy</span>
+      </div>
+      <p class="ft-tagline">A creative arts lifestyle space — hand-poured candles, curated gifting, and bespoke experiences crafted in Chennai.</p>
+      <div class="ft-soc">
+        <a href="https://www.instagram.com/houseofaudacious.in/" target="_blank">IG</a>
+        <a href="#">FB</a>
+        <a href="#">WA</a>
+        <a href="#">PT</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-col-h">Shop</div>
+      <ul class="ft-list">
+        <li><a href="#">Scented Candles</a></li>
+        <li><a href="#">Gift Sets</a></li>
+        <li><a href="#">Custom Orders</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-h">Studio</div>
+      <ul class="ft-list">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Art &amp; Resin</a></li>
+        <li><a href="#">Studio Visits</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-h">Help</div>
+      <ul class="ft-list">
+        <li><a href="#">Candle Care Guide</a></li>
+        <li><a href="#">Shipping &amp; Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span class="ft-copy">© 2025 House of Audacious · All rights reserved</span>
+    <span class="ft-made">Luxury meets Legacy</span>
+  </div>
+</footer>
+
+<script>
+  // cursor
+  const cur = document.getElementById('cur');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a,button,.c-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('grow'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('grow'));
+  });
+
+  // sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+</body>
+</html>
